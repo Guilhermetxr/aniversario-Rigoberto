@@ -9,7 +9,10 @@ const FESTA = {
 const $ = (s) => document.querySelector(s);
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (FESTA.hora) $("[data-hora]").textContent = FESTA.hora.replace(":00", "h");
+if (FESTA.hora) {
+  $("[data-hora]").textContent = FESTA.hora.replace(":00", "h");
+  $("[data-hora-rotulo]").textContent = "Horário";
+}
 $("[data-prazo]").textContent = FESTA.prazo;
 
 // Agenda do Google
@@ -27,19 +30,6 @@ $("#agenda").href = "https://calendar.google.com/calendar/render?" + new URLSear
   location: "Associação dos Oficiais do Corpo de Bombeiros Militar do Maranhão, Paço do Lumiar - MA",
   details: "Vai ter piscina! Traga roupa de banho.",
 });
-
-// Ramos dourados
-function ramo(svg) {
-  let folhas = `<path d="M50 158 Q42 90 52 8" fill="none" stroke="url(#ouro)" stroke-width="2.5"/>`;
-  const folha = (x, y, ang, t) =>
-    `<path transform="translate(${x} ${y}) rotate(${ang}) scale(${t})" d="M0 0 C10 -10 14 -28 0 -46 C-14 -28 -10 -10 0 0Z"/>`;
-  [[47, 130], [46, 102], [47, 74], [49, 48]].forEach(([x, y], i) => {
-    const t = 1 - i * 0.09;
-    folhas += folha(x, y, -52, t) + folha(x, y - 6, 52, t);
-  });
-  svg.innerHTML = folhas + folha(52, 30, 4, 0.65);
-}
-document.querySelectorAll("[data-ramo]").forEach(ramo);
 
 // ---------- Poeira dourada e confete ----------
 const po = $("#po"), ctx = po.getContext("2d");
@@ -88,23 +78,8 @@ window.confete = (x = L / 2, y = A / 2, n = 160) => {
   requestAnimationFrame(quadro);
 })();
 
-// ---------- Abertura ----------
-$("#abrir").addEventListener("click", () => {
-  $("#abertura").classList.add("sai");
-  document.body.classList.remove("fechado");
-  setTimeout(() => { $("#cartao").classList.add("aberto"); confete(L / 2, A * .45); }, 700);
-}, { once: true });
-
-// Cartão inclina com o mouse
-const cartao = $("#cartao");
-if (!calmo && matchMedia("(hover: hover)").matches) {
-  cartao.addEventListener("pointermove", (e) => {
-    const r = cartao.getBoundingClientRect();
-    cartao.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - .5) * 10}deg`);
-    cartao.style.setProperty("--rx", `${(.5 - (e.clientY - r.top) / r.height) * 10}deg`);
-  });
-  cartao.addEventListener("pointerleave", () => { cartao.style.setProperty("--rx", "0deg"); cartao.style.setProperty("--ry", "0deg"); });
-}
+// Confete quando o nome termina de subir
+setTimeout(() => confete(L / 2, A * .4, 120), 1500);
 
 // ---------- Contagem regressiva ----------
 const alvo = new Date(`${FESTA.data}T${FESTA.hora || "00:00"}:00-03:00`).getTime();

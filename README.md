@@ -1,6 +1,6 @@
 # Convite 50 anos do Rigoberto
 
-Direção visual: o cartão de referência (preto, ouro, moldura hexagonal, ramos), com envelope lacrado na abertura e uma faixa de piscina.
+Direção visual: editorial, preto e dourado, inspirada em convitedeaniversariokawan.vercel.app (faixas, medalha, títulos pesados, lista numerada).
 Cena de uso: convidado abre o link pelo WhatsApp, no celular.
 
 ## Ajustes

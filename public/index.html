@@ -12,79 +12,31 @@
 <meta name="theme-color" content="#100e0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="fechado">
+<body>
 
 <canvas id="po" aria-hidden="true"></canvas>
 
-<!-- Abertura: envelope lacrado -->
-<div id="abertura">
-  <p class="abertura-nome">Um convite para você</p>
-  <button id="abrir" type="button" aria-label="Abrir o convite">
-    <span class="envelope">
-      <span class="aba"></span>
-      <span class="lacre"><b>50</b></span>
-    </span>
-  </button>
-  <p class="abertura-dica">Toque no lacre para abrir</p>
-</div>
-
 <main>
-  <section class="capa">
-    <article class="cartao" id="cartao">
-      <svg class="moldura" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#8d6a22"/><stop offset=".35" stop-color="#f7e3a1"/>
-            <stop offset=".6" stop-color="#c29a3d"/><stop offset="1" stop-color="#f3d987"/>
-          </linearGradient>
-        </defs>
-        <path class="traco t1" pathLength="1" d="M200 22 L358 112 L358 488 L280 578 L120 578 L42 488 L42 112 Z"/>
-        <path class="traco t2" pathLength="1" d="M200 38 L378 96 L340 520 L200 590 L24 466 L60 92 Z"/>
-        <path class="traco t3" pathLength="1" d="M-5 74 L92 -5 M-5 118 L132 -5 M405 526 L308 605 M405 482 L268 605"/>
-      </svg>
+  <header class="capa">
+    <div class="topo"><span>Convite</span><span>31.01.2027</span></div>
+    <div class="faixas" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="medalha" aria-hidden="true"><b>50</b></div>
 
-      <svg class="ramo r1" data-ramo viewBox="0 0 100 160" aria-hidden="true"></svg>
-      <svg class="ramo r2" data-ramo viewBox="0 0 100 160" aria-hidden="true"></svg>
-      <svg class="ramo r3" data-ramo viewBox="0 0 100 160" aria-hidden="true"></svg>
-      <svg class="ramo r4" data-ramo viewBox="0 0 100 160" aria-hidden="true"></svg>
+    <h1><small>Aniversário do</small><span class="nome" aria-label="Rigoberto"><span style="--i:0">R</span><span style="--i:1">I</span><span style="--i:2">G</span><span style="--i:3">O</span><span style="--i:4">B</span><span style="--i:5">E</span><span style="--i:6">R</span><span style="--i:7">T</span><span style="--i:8">O</span></span><em>50 anos</em></h1>
+    <p class="bora-junto">Bora comemorar esse dia juntos!</p>
+    <dl class="quando">
+      <div><dt>Janeiro</dt><dd>31</dd></div>
+      <div><dt data-hora-rotulo>Domingo</dt><dd data-hora>2027</dd></div>
+    </dl>
+    <a class="descer" href="#detalhes">Confira os detalhes<span aria-hidden="true">↓</span></a>
+  </header>
 
-      <div class="miolo">
-        <p class="chamada entra">Você é nosso convidado<br>para celebrar os</p>
-        <div class="cinquenta entra">
-          <i class="linhas"></i>
-          <h1><span class="num ouro">50</span><sup class="ouro">anos</sup></h1>
-          <i class="linhas"></i>
-        </div>
-        <p class="script entra ouro">Aniversário</p>
-        <p class="em-honra entra">em homenagem a</p>
-        <h2 class="nome entra">Rigoberto</h2>
-        <dl class="dados entra">
-          <div><dt>Local</dt><dd>Paço do<br>Lumiar</dd></div>
-          <div><dt>Domingo</dt><dd>31 JAN<br>2027</dd></div>
-          <div><dt>Horário</dt><dd data-hora>A confirmar</dd></div>
-        </dl>
-        <p class="selo-piscina entra">≈ Vai ter piscina ≈</p>
-      </div>
-    </article>
-    <a class="descer" href="#contagem">Ver detalhes</a>
-  </section>
-
-  <section id="contagem" class="bloco revela">
-    <h2 class="titulo">Falta pouco</h2>
-    <div class="relogio" role="timer">
-      <div><b id="d">--</b><span>dias</span></div>
-      <div><b id="h">--</b><span>horas</span></div>
-      <div><b id="m">--</b><span>min</span></div>
-      <div><b id="s">--</b><span>seg</span></div>
-    </div>
-  </section>
-
-  <section class="detalhes revela" aria-labelledby="t-detalhes">
-    <h2 id="t-detalhes">Vai ter piscina.</h2>
-    <p class="intro">Domingo, 31 de janeiro. Venha pronto para o mergulho.</p>
+  <section id="detalhes" class="bloco revela">
+    <h2 class="titulo">Chega mais<i>.</i></h2>
+    <p class="sub">Domingo, 31 de janeiro de 2027.</p>
     <ol>
       <li>
         <span class="n">01</span>
@@ -104,9 +56,34 @@
     </ol>
   </section>
 
-  <section id="presenca" class="bloco revela">
-    <h2 class="titulo">Você vem?</h2>
-    <p class="sub">Confirme até o dia <span data-prazo></span> para organizarmos tudo.</p>
+  <section id="contagem" class="bloco revela">
+    <h2 class="titulo">Falta pouco<i>.</i></h2>
+    <div class="relogio" role="timer">
+      <div><b id="d">--</b><span>dias</span></div>
+      <div><b id="h">--</b><span>horas</span></div>
+      <div><b id="m">--</b><span>min</span></div>
+      <div><b id="s">--</b><span>seg</span></div>
+    </div>
+  </section>
+
+  <section class="bloco revela">
+    <h2 class="titulo">Te espero lá<i>.</i></h2>
+    <p class="endereco"><strong>Associação dos Oficiais do Corpo de Bombeiros Militar do Maranhão</strong><br>
+      R. Urucutiua, s/n · Vila Rio São João<br>Paço do Lumiar, MA · 65110-000</p>
+    <div class="mapa">
+      <iframe title="Mapa do local da festa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Associa%C3%A7%C3%A3o+dos+Oficiais+do+Corpo+de+Bombeiros+Militar+do+Maranh%C3%A3o+-+R.+Urucutiua,+Pa%C3%A7o+do+Lumiar+-+MA,+65110-000&hl=pt-BR&z=16&output=embed"></iframe>
+    </div>
+    <div class="acoes">
+      <a class="botao" href="https://maps.app.goo.gl/Fdo83HPnoNjBn3ic8" target="_blank" rel="noopener">Traçar rota no Maps</a>
+      <a class="botao contorno" id="agenda" target="_blank" rel="noopener">Salvar na agenda</a>
+    </div>
+  </section>
+
+  <section id="presenca" class="bora revela">
+    <p class="losangos" aria-hidden="true">◆ <span>◆</span> ◆</p>
+    <h2 class="titulo">Bora pra essa festa?</h2>
+    <p class="sub">Confirme até o dia <span data-prazo></span>.</p>
     <form id="form" novalidate>
       <label for="nome">Seu nome completo</label>
       <input id="nome" name="nome" autocomplete="name" maxlength="80" required>
@@ -133,28 +110,15 @@
       <button class="botao" id="enviar" type="submit">Confirmar presença</button>
     </form>
     <div id="obrigado" hidden tabindex="-1">
-      <p class="script ouro" id="obrigado-titulo"></p>
+      <p id="obrigado-titulo"></p>
       <p id="obrigado-texto"></p>
       <button type="button" class="link" id="outra">Responder por outra pessoa</button>
     </div>
   </section>
 
-  <section class="bloco revela">
-    <h2 class="titulo">Onde vai ser</h2>
-    <p class="endereco"><strong>Associação dos Oficiais do Corpo de Bombeiros Militar do Maranhão</strong><br>
-      R. Urucutiua, s/n · Vila Rio São João<br>Paço do Lumiar, MA · 65110-000</p>
-    <div class="mapa">
-      <iframe title="Mapa do local da festa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=Associa%C3%A7%C3%A3o+dos+Oficiais+do+Corpo+de+Bombeiros+Militar+do+Maranh%C3%A3o+-+R.+Urucutiua,+Pa%C3%A7o+do+Lumiar+-+MA,+65110-000&hl=pt-BR&z=16&output=embed"></iframe>
-    </div>
-    <div class="acoes">
-      <a class="botao" href="https://maps.app.goo.gl/Fdo83HPnoNjBn3ic8" target="_blank" rel="noopener">Traçar rota no Maps</a>
-      <a class="botao contorno" id="agenda" target="_blank" rel="noopener">Salvar na agenda</a>
-    </div>
-  </section>
-
-  <footer>Com carinho, a família do Rigoberto
-    <a class="adm" href="lista.html" rel="nofollow" >Área da família</a>
+  <footer>
+    <div><span>Rigoberto · 50 anos</span><span>31 jan 2027</span></div>
+    <a class="adm" href="lista.html" rel="nofollow">Área da família</a>
   </footer>
 </main>
 
