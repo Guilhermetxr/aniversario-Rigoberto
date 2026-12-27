@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lista de convidados · Rigoberto 50</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  main{max-width:44rem;margin:0 auto;padding:2rem 1.25rem}
+  .tabela{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;margin-top:1rem}
+  th,td{text-align:left;padding:.6rem;border-bottom:1px solid #d8b25a44;vertical-align:top}
+  th{color:var(--ouro);font-weight:500}
+  td{overflow-wrap:anywhere}
+  #total{font-size:1.3rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<main>
+  <h1 class="titulo">Lista de convidados</h1>
+  <form id="login">
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <button class="botao" type="submit">Entrar</button>
+  </form>
+  <p id="estado" role="status"></p>
+  <button class="link" id="sair" type="button" hidden>Sair</button>
+  <div id="painel" hidden>
+    <p id="total"></p>
+    <div class="tabela"><table>
+      <thead><tr><th>Nome</th><th>Vai?</th><th>Acomp.</th><th>Recado</th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table></div>
+  </div>
+</main>
+<script type="module">
+import { firebaseConfig, SDK } from "./firebase-config.js";
+const $ = (s) => document.querySelector(s);
+const estado = $("#estado"), login = $("#login");
+
+if (!firebaseConfig.projectId) {
+  estado.textContent = "Firebase ainda não configurado (veja o README).";
+  login.hidden = true;
+} else {
+  const [{ initializeApp }, au, fs] = await Promise.all(
+    ["app", "auth", "firestore"].map((m) => import(`${SDK}/firebase-${m}.js`)));
+  const app = initializeApp(firebaseConfig);
+  const auth = au.getAuth(app), db = fs.getFirestore(app);
+  $("#sair").onclick = () => au.signOut(auth).then(() => location.reload());
+  login.onsubmit = (e) => {
+    e.preventDefault();
+    estado.textContent = "Entrando…";
+    au.signInWithEmailAndPassword(auth, $("#email").value.trim(), $("#senha").value)
+      .catch(() => (estado.textContent = "E-mail ou senha não conferem. Tente de novo."));
+  };
+
+  au.onAuthStateChanged(auth, (user) => {
+    if (!user) return;
+    login.hidden = true;
+    $("#sair").hidden = false;
+    estado.textContent = "Carregando…";
+    fs.onSnapshot(fs.query(fs.collection(db, "confirmacoes"), fs.orderBy("criadoEm", "desc")), (snap) => {
+      let pessoas = 0;
+      const corpo = $("#linhas");
+      corpo.replaceChildren();
+      snap.forEach((doc) => {
+        const c = doc.data();
+        if (c.vai) pessoas += 1 + c.acompanhantes;
+        const tr = corpo.insertRow();
+        [c.nome, c.vai ? "Sim" : "Não", c.acompanhantes, c.recado || "-"].forEach((v) => (tr.insertCell().textContent = v));
+      });
+      $("#total").textContent = `${pessoas} pessoa(s) confirmada(s) · ${snap.size} resposta(s)`;
+      estado.textContent = snap.empty ? "Ninguém respondeu ainda." : "";
+      $("#painel").hidden = false;
+    }, () => {
+      estado.textContent = `A conta ${user.email} não tem permissão para ver a lista.`;
+    });
+  });
+}
+</script>
+</body>
+</html>
