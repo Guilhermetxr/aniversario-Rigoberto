@@ -1,6 +1,6 @@
 // ===== Ajuste aqui =====
 const FESTA = {
-  hora: "",            // ex.: "15:00". Vazio mostra "A confirmar"
+  hora: "13:00",
   data: "2027-01-31",
   prazo: "20/01/2027", // prazo para confirmar presença
 };
@@ -9,10 +9,7 @@ const FESTA = {
 const $ = (s) => document.querySelector(s);
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (FESTA.hora) {
-  $("[data-hora]").textContent = FESTA.hora.replace(":00", "h");
-  $("[data-hora-rotulo]").textContent = "Horário";
-}
+if (FESTA.hora) $("[data-hora]").textContent = FESTA.hora.replace(":00", "h");
 $("[data-prazo]").textContent = FESTA.prazo;
 
 // Agenda do Google
@@ -29,6 +26,18 @@ $("#agenda").href = "https://calendar.google.com/calendar/render?" + new URLSear
   dates: datas,
   location: "Associação dos Oficiais do Corpo de Bombeiros Militar do Maranhão, Paço do Lumiar - MA",
   details: "Vai ter piscina! Traga roupa de banho.",
+});
+
+// Ramos dourados
+document.querySelectorAll("[data-ramo]").forEach((svg) => {
+  const folha = (x, y, ang, t) =>
+    `<path transform="translate(${x} ${y}) rotate(${ang}) scale(${t})" d="M0 0 C10 -10 14 -28 0 -46 C-14 -28 -10 -10 0 0Z"/>`;
+  let folhas = `<path d="M50 158 Q42 90 52 8" fill="none" stroke="url(#ouro)" stroke-width="2.5"/>`;
+  [[47, 130], [46, 102], [47, 74], [49, 48]].forEach(([x, y], i) => {
+    const t = 1 - i * 0.09;
+    folhas += folha(x, y, -52, t) + folha(x, y - 6, 52, t);
+  });
+  svg.innerHTML = folhas + folha(52, 30, 4, 0.65);
 });
 
 // ---------- Poeira dourada e confete ----------
@@ -78,8 +87,12 @@ window.confete = (x = L / 2, y = A / 2, n = 160) => {
   requestAnimationFrame(quadro);
 })();
 
-// Confete quando o nome termina de subir
-setTimeout(() => confete(L / 2, A * .4, 120), 1500);
+// ---------- Abertura ----------
+$("#abrir").addEventListener("click", () => {
+  $("#abertura").classList.add("sai");
+  document.body.classList.remove("fechado");
+  setTimeout(() => { $(".portal").classList.add("aberto"); confete(L / 2, A * .4); }, 700);
+}, { once: true });
 
 // ---------- Contagem regressiva ----------
 const alvo = new Date(`${FESTA.data}T${FESTA.hora || "00:00"}:00-03:00`).getTime();
@@ -102,3 +115,49 @@ const obs = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); }
 }), { threshold: .12 });
 document.querySelectorAll(".revela").forEach((el) => obs.observe(el));
+
+// ---------- Piscina: água escura com reflexos dourados ----------
+const agua = $("#agua"), w = agua.getContext("2d");
+let W, H, ondas = [], visivel = false, t = 0;
+function desenharAgua() {
+  const g = w.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#14110d"); g.addColorStop(1, "#2a2112");
+  w.fillStyle = g; w.fillRect(0, 0, W, H);
+  w.strokeStyle = "#e8c873"; w.lineWidth = 1.5;
+  for (let y = 12, i = 0; y < H + 20; y += 26, i++) {
+    w.globalAlpha = .08 + .3 * (y / H) ** 2;
+    w.beginPath();
+    for (let x = 0; x <= W; x += 10) {
+      const yy = y + Math.sin(x / 40 + t + i) * 7 + Math.sin(x / 17 - t * 1.4 + i * 2) * 4;
+      x ? w.lineTo(x, yy) : w.moveTo(x, yy);
+    }
+    w.stroke();
+  }
+  for (const o of ondas) {
+    o.r += 2; o.a *= .965;
+    w.globalAlpha = o.a;
+    w.beginPath(); w.ellipse(o.x, o.y, o.r, o.r * .5, 0, 0, 6.28); w.stroke();
+  }
+  ondas = ondas.filter((o) => o.a > .03);
+  w.globalAlpha = 1;
+}
+function medirAgua() {
+  const r = Math.min(devicePixelRatio, 2);
+  W = agua.clientWidth; H = agua.clientHeight;
+  agua.width = W * r; agua.height = H * r;
+  w.setTransform(r, 0, 0, r, 0, 0);
+  desenharAgua();
+}
+const respingo = (e) => {
+  const r = agua.getBoundingClientRect();
+  if (ondas.length < 40) ondas.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 4, a: .9 });
+};
+let ultimo = 0;
+agua.addEventListener("pointerdown", respingo);
+agua.addEventListener("pointermove", (e) => { if (e.timeStamp - ultimo > 120) { ultimo = e.timeStamp; respingo(e); } });
+new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }).observe(agua);
+addEventListener("resize", medirAgua); medirAgua();
+if (!calmo) (function animar() {
+  if (visivel) { t += .022; desenharAgua(); }
+  requestAnimationFrame(animar);
+})();

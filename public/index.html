@@ -12,52 +12,68 @@
 <meta name="theme-color" content="#100e0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="fechado">
 
 <canvas id="po" aria-hidden="true"></canvas>
 
+<div id="abertura">
+  <p class="abertura-nome">Um convite para você</p>
+  <button id="abrir" type="button" aria-label="Abrir o convite">
+    <span class="envelope"><span class="aba"></span><span class="lacre"><b>50</b></span></span>
+  </button>
+  <p class="abertura-dica">Toque no lacre para abrir</p>
+</div>
+
 <main>
   <header class="capa">
-    <div class="topo"><span>Convite</span><span>31.01.2027</span></div>
-    <div class="faixas" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="medalha" aria-hidden="true"><b>50</b></div>
+    <div class="portal">
+      <svg class="arco" viewBox="0 0 400 640" aria-hidden="true">
+        <defs>
+          <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8d6a22"/><stop offset=".35" stop-color="#f7e3a1"/>
+            <stop offset=".6" stop-color="#c29a3d"/><stop offset="1" stop-color="#f3d987"/>
+          </linearGradient>
+          <radialGradient id="some" cx="200" cy="200" r="260" gradientUnits="userSpaceOnUse">
+            <stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+          </radialGradient>
+          <clipPath id="dentro"><path d="M26 614V200A174 174 0 0 1 374 200V614Z"/></clipPath>
+          <mask id="suave" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="640"><rect width="400" height="640" fill="url(#some)"/></mask>
+        </defs>
+        <g clip-path="url(#dentro)"><g mask="url(#suave)"><path class="raios" d="M200 200L620 200M200 200L614 273M200 200L595 344M200 200L564 410M200 200L522 470M200 200L470 522M200 200L410 564M200 200L344 595M200 200L273 614M200 200L200 620M200 200L127 614M200 200L56 595M200 200L-10 564M200 200L-70 522M200 200L-122 470M200 200L-164 410M200 200L-195 344M200 200L-214 273M200 200L-220 200M200 200L-214 127M200 200L-195 56M200 200L-164 -10M200 200L-122 -70M200 200L-70 -122M200 200L-10 -164M200 200L56 -195M200 200L127 -214M200 200L200 -220M200 200L273 -214M200 200L344 -195M200 200L410 -164M200 200L470 -122M200 200L522 -70M200 200L564 -10M200 200L595 56M200 200L614 127"/></g></g>
+        <path class="traco" pathLength="1" d="M12 628V200A188 188 0 0 1 388 200V628Z"/>
+        <path class="traco fino" pathLength="1" d="M26 614V200A174 174 0 0 1 374 200V614Z"/>
+      </svg>
+      <svg class="ramo esq" data-ramo viewBox="0 0 100 160" aria-hidden="true"></svg>
+      <svg class="ramo dir" data-ramo viewBox="0 0 100 160" aria-hidden="true"></svg>
 
-    <h1><small>Aniversário do</small><span class="nome" aria-label="Rigoberto"><span style="--i:0">R</span><span style="--i:1">I</span><span style="--i:2">G</span><span style="--i:3">O</span><span style="--i:4">B</span><span style="--i:5">E</span><span style="--i:6">R</span><span style="--i:7">T</span><span style="--i:8">O</span></span><em>50 anos</em></h1>
-    <p class="bora-junto">Bora comemorar esse dia juntos!</p>
-    <dl class="quando">
-      <div><dt>Janeiro</dt><dd>31</dd></div>
-      <div><dt data-hora-rotulo>Domingo</dt><dd data-hora>2027</dd></div>
-    </dl>
-    <a class="descer" href="#detalhes">Confira os detalhes<span aria-hidden="true">↓</span></a>
+      <div class="miolo">
+        <p class="chamada">Venha celebrar os</p>
+        <p class="cinquenta ouro">50</p>
+        <h1><span class="script">anos de</span><span class="nome">Rigoberto</span></h1>
+        <p class="losango" aria-hidden="true">◆</p>
+        <p class="quando">31 de janeiro <i></i> <span data-hora>13h</span></p>
+        <p class="onde">Domingo · Paço do Lumiar</p>
+      </div>
+    </div>
+    <a class="descer" href="#piscina">Ver detalhes</a>
   </header>
 
-  <section id="detalhes" class="bloco revela">
-    <h2 class="titulo">Chega mais<i>.</i></h2>
-    <p class="sub">Domingo, 31 de janeiro de 2027.</p>
-    <ol>
-      <li>
-        <span class="n">01</span>
-        <div><h3>Piscina</h3><p>Tem piscina no local da festa.</p></div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path class="onda" d="M3 11q3.25-4 6.5 0t6.5 0 6.5 0 6.5 0M3 18q3.25-4 6.5 0t6.5 0 6.5 0 6.5 0M3 25q3.25-4 6.5 0t6.5 0 6.5 0 6.5 0"/></svg>
-      </li>
-      <li>
-        <span class="n">02</span>
-        <div><h3>Roupa de banho</h3><p>Traga a sua, junto com a toalha.</p></div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7h18l3 18h-9l-3-10-3 10H4L7 7ZM6.5 11h19"/></svg>
-      </li>
-      <li>
-        <span class="n">03</span>
-        <div><h3>Protetor solar</h3><p>Para aproveitar o dia sem se queimar.</p></div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6"/><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M26 6l-3 3M9 23l-3 3"/></svg>
-      </li>
-    </ol>
+  <section id="piscina" class="bloco revela">
+    <div class="janela">
+      <canvas id="agua" aria-hidden="true"></canvas>
+      <h2>Vai ter<br>piscina</h2>
+      <p>Toque na água</p>
+    </div>
+    <ul class="levar">
+      <li>Roupa de banho</li><li>Toalha</li><li>Protetor solar</li>
+    </ul>
   </section>
 
   <section id="contagem" class="bloco revela">
-    <h2 class="titulo">Falta pouco<i>.</i></h2>
+    <h2 class="titulo">Falta pouco</h2>
     <div class="relogio" role="timer">
       <div><b id="d">--</b><span>dias</span></div>
       <div><b id="h">--</b><span>horas</span></div>
@@ -66,23 +82,9 @@
     </div>
   </section>
 
-  <section class="bloco revela">
-    <h2 class="titulo">Te espero lá<i>.</i></h2>
-    <p class="endereco"><strong>Associação dos Oficiais do Corpo de Bombeiros Militar do Maranhão</strong><br>
-      R. Urucutiua, s/n · Vila Rio São João<br>Paço do Lumiar, MA · 65110-000</p>
-    <div class="mapa">
-      <iframe title="Mapa do local da festa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=Associa%C3%A7%C3%A3o+dos+Oficiais+do+Corpo+de+Bombeiros+Militar+do+Maranh%C3%A3o+-+R.+Urucutiua,+Pa%C3%A7o+do+Lumiar+-+MA,+65110-000&hl=pt-BR&z=16&output=embed"></iframe>
-    </div>
-    <div class="acoes">
-      <a class="botao" href="https://maps.app.goo.gl/Fdo83HPnoNjBn3ic8" target="_blank" rel="noopener">Traçar rota no Maps</a>
-      <a class="botao contorno" id="agenda" target="_blank" rel="noopener">Salvar na agenda</a>
-    </div>
-  </section>
-
-  <section id="presenca" class="bora revela">
-    <p class="losangos" aria-hidden="true">◆ <span>◆</span> ◆</p>
-    <h2 class="titulo">Bora pra essa festa?</h2>
+  <section id="presenca" class="bloco revela">
+    <div class="resposta">
+    <h2 class="titulo">Você vem?</h2>
     <p class="sub">Confirme até o dia <span data-prazo></span>.</p>
     <form id="form" novalidate>
       <label for="nome">Seu nome completo</label>
@@ -110,14 +112,26 @@
       <button class="botao" id="enviar" type="submit">Confirmar presença</button>
     </form>
     <div id="obrigado" hidden tabindex="-1">
-      <p id="obrigado-titulo"></p>
+      <p class="script ouro" id="obrigado-titulo"></p>
       <p id="obrigado-texto"></p>
       <button type="button" class="link" id="outra">Responder por outra pessoa</button>
     </div>
+    </div>
   </section>
 
-  <footer>
-    <div><span>Rigoberto · 50 anos</span><span>31 jan 2027</span></div>
+  <section class="bloco revela">
+    <h2 class="titulo">Onde vai ser</h2>
+    <p class="endereco"><strong>Associação dos Oficiais do Corpo de Bombeiros Militar do Maranhão</strong><br>
+      R. Urucutiua, s/n · Vila Rio São João<br>Paço do Lumiar, MA · 65110-000</p>
+    <div class="mapa"><iframe title="Mapa do local da festa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Associa%C3%A7%C3%A3o+dos+Oficiais+do+Corpo+de+Bombeiros+Militar+do+Maranh%C3%A3o+-+R.+Urucutiua,+Pa%C3%A7o+do+Lumiar+-+MA,+65110-000&hl=pt-BR&z=16&output=embed"></iframe></div>
+    <div class="acoes">
+      <a class="botao" href="https://maps.app.goo.gl/Fdo83HPnoNjBn3ic8" target="_blank" rel="noopener">Traçar rota no Maps</a>
+      <a class="botao contorno" id="agenda" target="_blank" rel="noopener">Salvar na agenda</a>
+    </div>
+  </section>
+
+  <footer>Com carinho, a família do Rigoberto<br>
     <a class="adm" href="lista.html" rel="nofollow">Área da família</a>
   </footer>
 </main>

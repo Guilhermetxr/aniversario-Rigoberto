@@ -1,6 +1,6 @@
 # Convite 50 anos do Rigoberto
 
-Direção visual: editorial, preto e dourado, inspirada em convitedeaniversariokawan.vercel.app (faixas, medalha, títulos pesados, lista numerada).
+Direção visual: art déco preto e dourado. Envelope lacrado, portal em arco com raios e "50", piscina como água escura com reflexos dourados.
 Cena de uso: convidado abre o link pelo WhatsApp, no celular.
 
 ## Ajustes
