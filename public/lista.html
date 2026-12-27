@@ -4,16 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="only dark">
 <title>Lista de convidados · Rigoberto 50</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  main{max-width:44rem;margin:0 auto;padding:2rem 1.25rem}
-  .tabela{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;margin-top:1rem}
-  th,td{text-align:left;padding:.6rem;border-bottom:1px solid #d8b25a44;vertical-align:top}
-  th{color:var(--ouro);font-weight:500}
-  td{overflow-wrap:anywhere}
-  #total{font-size:1.3rem;margin:1rem 0}
+  main{max-width:36rem;margin:0 auto;padding:2rem 1.25rem}
+  #total{font-size:1.2rem;margin:1rem 0}
+  #linhas{list-style:none}
+  #linhas li{border-bottom:1px solid #d8b25a44;padding:1rem 0;overflow-wrap:anywhere}
+  #linhas strong{font-weight:500;font-size:1.1rem}
+  #linhas p{color:var(--suave)}
+  .acoes{justify-content:flex-start;margin-top:.5rem}
+  .acoes button{min-height:44px;padding:.5rem 1.25rem}
+  dialog{margin:auto;width:min(28rem,100% - 2rem);background:var(--noite);color:var(--creme);border:1px solid var(--ouro);padding:1.25rem}
+  dialog::backdrop{background:#000b}
+  dialog h2{font:400 1.6rem var(--titulo)}
+  select{width:100%;background:var(--carvao);border:1px solid #d8b25a66;color:var(--creme);font:300 1rem var(--texto);padding:.85rem 1rem;border-radius:4px}
 </style>
 </head>
 <body>
@@ -30,11 +36,24 @@
   <button class="link" id="sair" type="button" hidden>Sair</button>
   <div id="painel" hidden>
     <p id="total"></p>
-    <div class="tabela"><table>
-      <thead><tr><th>Nome</th><th>Vai?</th><th>Acomp.</th><th>Recado</th></tr></thead>
-      <tbody id="linhas"></tbody>
-    </table></div>
+    <ul id="linhas"></ul>
   </div>
+  <dialog id="editor" aria-labelledby="t-editor">
+    <form id="edicao" method="dialog">
+      <h2 id="t-editor">Editar resposta</h2>
+      <label for="e-nome">Nome</label>
+      <input id="e-nome" minlength="2" maxlength="80" required>
+      <label for="e-vai">Presença</label>
+      <select id="e-vai"><option value="sim">Vai</option><option value="nao">Não vai</option></select>
+      <label for="e-acomp">Acompanhantes</label>
+      <input id="e-acomp" type="number" min="0" max="10" step="1" required>
+      <label for="e-recado">Recado</label>
+      <textarea id="e-recado" rows="3" maxlength="300"></textarea>
+      <p id="e-erro" role="alert"></p>
+      <button class="botao" type="submit">Salvar alterações</button>
+      <button class="link" type="button" id="cancelar">Cancelar</button>
+    </form>
+  </dialog>
 </main>
 <script type="module">
 import { firebaseConfig, SDK } from "./firebase-config.js";
@@ -57,6 +76,31 @@ if (!firebaseConfig.projectId) {
       .catch(() => (estado.textContent = "E-mail ou senha não conferem. Tente de novo."));
   };
 
+  const editor = $("#editor");
+  let emEdicao;
+  function editar(ref, c) {
+    emEdicao = ref;
+    $("#e-nome").value = c.nome;
+    $("#e-vai").value = c.vai ? "sim" : "nao";
+    $("#e-acomp").value = c.acompanhantes;
+    $("#e-recado").value = c.recado;
+    $("#e-erro").textContent = "";
+    editor.showModal();
+  }
+  function apagar(ref, c) {
+    if (!confirm(`Apagar a resposta de ${c.nome}? Não dá para desfazer.`)) return;
+    fs.deleteDoc(ref).catch(() => (estado.textContent = `Não foi possível apagar a resposta de ${c.nome}. Tente de novo.`));
+  }
+  $("#cancelar").onclick = () => editor.close();
+  $("#edicao").onsubmit = (e) => {
+    e.preventDefault();
+    const nome = $("#e-nome").value.trim(), vai = $("#e-vai").value === "sim";
+    if (nome.length < 2) return ($("#e-erro").textContent = "Escreva o nome com pelo menos 2 letras.");
+    fs.updateDoc(emEdicao, { nome, vai, acompanhantes: vai ? Number($("#e-acomp").value) : 0, recado: $("#e-recado").value.trim() })
+      .then(() => editor.close())
+      .catch(() => ($("#e-erro").textContent = "Não foi possível salvar. Tente de novo."));
+  };
+
   au.onAuthStateChanged(auth, (user) => {
     if (!user) return;
     login.hidden = true;
@@ -64,13 +108,28 @@ if (!firebaseConfig.projectId) {
     estado.textContent = "Carregando…";
     fs.onSnapshot(fs.query(fs.collection(db, "confirmacoes"), fs.orderBy("criadoEm", "desc")), (snap) => {
       let pessoas = 0;
-      const corpo = $("#linhas");
-      corpo.replaceChildren();
+      const lista = $("#linhas");
+      lista.replaceChildren();
       snap.forEach((doc) => {
         const c = doc.data();
         if (c.vai) pessoas += 1 + c.acompanhantes;
-        const tr = corpo.insertRow();
-        [c.nome, c.vai ? "Sim" : "Não", c.acompanhantes, c.recado || "-"].forEach((v) => (tr.insertCell().textContent = v));
+        const li = lista.appendChild(document.createElement("li"));
+        const add = (pai, tag, texto) => {
+          const el = pai.appendChild(document.createElement(tag));
+          el.textContent = texto;
+          return el;
+        };
+        add(li, "strong", c.nome);
+        add(li, "p", c.vai ? `Vai · ${c.acompanhantes} acompanhante(s)` : "Não vai");
+        if (c.recado) add(li, "p", `“${c.recado}”`);
+        const acoes = add(li, "div", "");
+        acoes.className = "acoes";
+        for (const [texto, acao] of [["Editar", editar], ["Apagar", apagar]]) {
+          const botao = add(acoes, "button", texto);
+          botao.type = "button";
+          botao.className = "botao contorno";
+          botao.onclick = () => acao(doc.ref, c);
+        }
       });
       $("#total").textContent = `${pessoas} pessoa(s) confirmada(s) · ${snap.size} resposta(s)`;
       estado.textContent = snap.empty ? "Ninguém respondeu ainda." : "";

@@ -1,4 +1,5 @@
 :root{
+  color-scheme:only dark;
   --noite:#100e0c; --carvao:#1b1815; --ouro:#d8b25a; --ouro-claro:#f7e3a1; --creme:#f3ecdc;
   --suave:#bfb6a2; --agua:#0f7c9c; --erro:#ffb4a2;
   --titulo:"DM Serif Display",Georgia,serif; --texto:"Jost",system-ui,sans-serif; --script:"Great Vibes",cursive;
