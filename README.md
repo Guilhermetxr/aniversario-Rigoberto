@@ -6,7 +6,7 @@ Cena de uso: convidado abre o link pelo WhatsApp, no celular.
 ## Ajustes
 - Horário e prazo de confirmação: topo de `public/app.js`.
 
-Área da família: o ◆ discreto no rodapé do convite.
+Área da família: link "Área da família" no rodapé do convite.
 
 ## Ligar o Firebase
 1. Em console.firebase.google.com, crie um projeto (plano gratuito).
