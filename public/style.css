@@ -97,7 +97,7 @@ body.fechado{overflow:hidden;height:100svh}
 /* ---------- seções ---------- */
 .bloco{max-width:34rem;margin:0 auto;padding:4.5rem 1.25rem;text-align:center;scroll-margin-top:1rem}
 .titulo{font:400 2.6rem/1.15 var(--titulo);margin-bottom:1.5rem}
-.titulo::after{content:"◆";display:block;font-size:.7rem;color:var(--ouro);margin-top:1rem;text-shadow:-2.5rem 0 var(--ouro),2.5rem 0 var(--ouro)}
+.titulo::after,.detalhes h2::after{content:"◆";display:block;font-size:.7rem;color:var(--ouro);margin-top:1rem;text-shadow:-2.5rem 0 var(--ouro),2.5rem 0 var(--ouro)}
 .sub{color:var(--suave);margin:-.5rem 0 2rem}
 .revela{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s var(--mola)}
 .revela.visivel{opacity:1;transform:none}
@@ -108,18 +108,23 @@ body.fechado{overflow:hidden;height:100svh}
 @keyframes troca{from{opacity:0;translate:0 -10px}}
 .relogio span{color:var(--suave);font-size:.85rem}
 
-/* ---------- piscina ---------- */
-.piscina{position:relative;min-height:28rem;overflow:hidden;display:grid;place-items:center;text-align:center;background:var(--agua);border-block:3px solid var(--ouro)}
-#agua{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
-.piscina-texto{position:relative;padding:2rem 1.25rem;max-width:30rem;pointer-events:none;text-shadow:0 2px 12px #00314299;color:#fff}
-.piscina-texto h2{font:400 clamp(2.8rem,12vw,4.5rem)/1.05 var(--titulo);margin-bottom:1rem;animation:flutua 5s ease-in-out infinite}
-.piscina-texto p{font-size:1.1rem;font-weight:400}
-.boia{position:absolute;right:8%;bottom:2.5rem;width:84px;height:84px;border-radius:50%;pointer-events:none;
-  background:conic-gradient(#fff 0 45deg,#e2554a 0 90deg,#fff 0 135deg,#e2554a 0 180deg,#fff 0 225deg,#e2554a 0 270deg,#fff 0 315deg,#e2554a 0);
-  -webkit-mask:radial-gradient(circle,transparent 21px,#000 22px);mask:radial-gradient(circle,transparent 21px,#000 22px);
-  animation:boia 6s ease-in-out infinite}
-@keyframes boia{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-30px,-16px) rotate(40deg)}}
-.piscina-dica{position:absolute;bottom:.75rem;left:1.25rem;font-size:.85rem;color:#e5f8fd;pointer-events:none}
+/* ---------- detalhes (piscina) ---------- */
+.detalhes{max-width:34rem;margin:0 auto;padding:4.5rem 1.25rem;text-align:center}
+.detalhes h2{font:400 2.6rem/1.15 var(--titulo);margin:0 0 .75rem}
+.intro{color:var(--suave);margin-bottom:2rem}
+.detalhes ol{list-style:none;text-align:left;border:1px solid var(--ouro);background:var(--carvao);padding:0 1.25rem;box-shadow:inset 0 0 0 5px var(--carvao),inset 0 0 0 6px #d8b25a55}
+.detalhes li{display:grid;grid-template-columns:2.25rem 1fr 2rem;gap:.5rem;align-items:start;padding:1.5rem 0}
+.detalhes li+li{border-top:1px solid #d8b25a44}
+.detalhes .n{font:400 1rem/1.9rem var(--titulo);color:var(--ouro)}
+.detalhes h3{font:400 1.5rem/1.3 var(--titulo);color:var(--ouro-claro)}
+.detalhes li p{color:var(--suave)}
+.detalhes svg{width:2rem;height:2rem;fill:none;stroke:var(--ouro);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.onda{stroke-dasharray:6.5 1.5;animation:correr 2s linear infinite}
+@keyframes correr{to{stroke-dashoffset:-16}}
+.detalhes li{opacity:0;translate:0 16px;transition:opacity .7s,translate .7s var(--mola)}
+.detalhes.visivel li{opacity:1;translate:0 0}
+.detalhes.visivel li:nth-child(2){transition-delay:.15s}
+.detalhes.visivel li:nth-child(3){transition-delay:.3s}
 
 /* ---------- formulário ---------- */
 form{display:flex;flex-direction:column;gap:.5rem;text-align:left}
